@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SYNAPSE — Think. Connect. Create.</title>
+  <meta name="description" content="SYNAPSE is a student-run technical club where curious minds connect, innovative ideas evolve, and technology becomes reality.">
+  <meta name="theme-color" content="#08090D">
+  <meta name="color-scheme" content="dark light">
+
+  <!-- Optional favicon: same file as the nav logo, so replacing the logo updates both. -->
+  <link rel="icon" href="assets/images/synapse-logo.png">
+
+  <!-- Apply the saved theme before first paint (prevents a flash of the wrong theme). -->
+  <script>
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('synapse-theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      var r = document.documentElement;
+      r.setAttribute('data-theme', t);
+      r.classList.add('js');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- ============ ICON SPRITE (stroke icons inherit currentColor) ============ -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-ai" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="12" r="2.2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7.6 7.4l3 3M16.4 7.4l-3 3M7.6 16.6l3-3M16.4 16.6l-3-3"/></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+    <symbol id="i-app" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.8-7 9.5-4.1-1.7-7-5.3-7-9.5V6l7-3z"/><path d="M9.2 12l2 2 3.8-4"/></symbol>
+    <symbol id="i-data" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6L3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16"/></symbol>
+    <symbol id="i-design" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11a2.1 2.1 0 00-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.5h.01M12 16v-5.5M12 12.5c0-1.2 1-2 2.2-2s2 .8 2 2V16"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+  </svg>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+
+      <a class="brand" href="#home" aria-label="SYNAPSE — back to top">
+        <!--
+          LOGO: replace the file at the path below (or change the src) to use your own logo.
+          This is the ONLY place the logo path is defined.
+          Optional: add a second image for light mode with data-light-src="assets/images/synapse-logo-light.png".
+          If the file is missing, a dashed "LOGO" placeholder is shown automatically.
+        -->
+        <span class="brand-logo">
+          <img id="siteLogo" src="assets/images/synapse-logo.png" data-light-src="" alt="SYNAPSE logo" width="40" height="40">
+          <span class="logo-placeholder" aria-hidden="true">LOGO</span>
+        </span>
+        <span class="brand-name">SYNAPSE</span>
+      </a>
+
+      <nav class="nav-links" id="navMenu" aria-label="Primary">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#domains">Domains</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+        </button>
+        <button class="icon-btn nav-burger" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-grid" aria-hidden="true"><div></div></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <p class="hero-chip glass rise" style="--i:0"><span class="pulse-dot" aria-hidden="true"></span>SYNAPSE <span class="sep">/</span> Technical Club</p>
+
+        <h1 class="hero-title" id="hero-title">
+          <span class="line"><span style="--i:1">Think.</span></span>
+          <span class="line"><span style="--i:2">Connect.</span></span>
+          <span class="line"><span class="grad-text" style="--i:3">Create.</span></span>
+        </h1>
+
+        <p class="hero-lead rise" style="--i:4">Where curious minds connect, innovative ideas evolve, and technology becomes reality.</p>
+        <p class="hero-intro rise" style="--i:5">SYNAPSE is the student-run technical club of <strong>Your College Name</strong> — a community of developers, designers, researchers and tinkerers who learn by building together.</p>
+
+        <p class="hero-status rise" style="--i:6" aria-hidden="true"><span class="prompt">&gt;</span> exploring <span id="typed" data-words="AI &amp; Machine Learning|Web Development|App Development|Cybersecurity|Data Science|Robotics &amp; IoT|Competitive Programming|UI/UX Design">AI &amp; Machine Learning</span><span class="caret"></span></p>
+
+        <div class="hero-actions rise" style="--i:7">
+          <a class="btn btn-primary" href="#about">Explore Club <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#projects">Discover Our Work</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Domain ticker -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-inner">
+        <ul class="marquee-track">
+          <li>Artificial Intelligence</li><li>Web Development</li><li>App Development</li><li>Cybersecurity</li>
+          <li>Data Science</li><li>Robotics &amp; IoT</li><li>Competitive Programming</li><li>UI/UX Design</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy">
+            <header class="section-head reveal">
+              <span class="eyebrow"><i>01</i> About</span>
+              <h2 class="section-title" id="about-title">A network of builders, <em class="grad-text">wired to learn.</em></h2>
+            </header>
+            <p class="lead reveal">In the brain, a synapse is where one signal becomes many. That's the idea behind our club: a place where a first-year with a curious question meets a senior with a shipped product, and both leave knowing more.</p>
+            <p class="reveal">SYNAPSE at <strong>Your College Name</strong> runs workshops, hackathons and long-form projects that turn classroom theory into things that actually work. No gatekeeping, no prerequisites — just people who like making technology do something new.</p>
+
+            <!-- Placeholder numbers: edit data-count / data-suffix -->
+            <dl class="stats reveal">
+              <div class="stat"><dt>Technical domains</dt><dd><span data-count="8">8</span></dd></div>
+              <div class="stat"><dt>Active members</dt><dd><span data-count="50" data-suffix="+">50+</span></dd></div>
+              <div class="stat"><dt>Events &amp; workshops</dt><dd><span data-count="25" data-suffix="+">25+</span></dd></div>
+              <div class="stat"><dt>Projects shipped</dt><dd><span data-count="10" data-suffix="+">10+</span></dd></div>
+            </dl>
+          </div>
+
+          <figure class="network-card glass reveal">
+            <svg class="network" viewBox="0 0 400 400" role="img" aria-label="Diagram: SYNAPSE at the center, connected to innovation, learning, collaboration, problem-solving and community.">
+              <defs>
+                <linearGradient id="gCore" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" style="stop-color:var(--blue)"/><stop offset="1" style="stop-color:var(--violet)"/>
+                </linearGradient>
+              </defs>
+              <circle class="ring" cx="200" cy="200" r="135"/>
+              <circle class="ring ring-dashed" cx="200" cy="200" r="70"/>
+              <polygon class="poly" points="200,65 328.4,158.3 279.3,309.2 120.7,309.2 71.6,158.3"/>
+              <g class="spokes">
+                <line x1="200" y1="200" x2="200" y2="65"/>
+                <line x1="200" y1="200" x2="328.4" y2="158.3"/>
+                <line x1="200" y1="200" x2="279.3" y2="309.2"/>
+                <line x1="200" y1="200" x2="120.7" y2="309.2"/>
+                <line x1="200" y1="200" x2="71.6" y2="158.3"/>
+              </g>
+              <g class="signals">
+                <circle r="3"><animateMotion dur="3.4s" begin="0s" repeatCount="indefinite" path="M200,200 L200,65"/></circle>
+                <circle r="3"><animateMotion dur="3.4s" begin="0.7s" repeatCount="indefinite" path="M200,200 L328.4,158.3"/></circle>
+                <circle r="3"><animateMotion dur="3.4s" begin="1.4s" repeatCount="indefinite" path="M200,200 L279.3,309.2"/></circle>
+                <circle r="3"><animateMotion dur="3.4s" begin="2.1s" repeatCount="indefinite" path="M200,200 L120.7,309.2"/></circle>
+                <circle r="3"><animateMotion dur="3.4s" begin="2.8s" repeatCount="indefinite" path="M200,200 L71.6,158.3"/></circle>
+              </g>
+              <g class="nodes">
+                <circle cx="200" cy="65" r="7"/><circle cx="328.4" cy="158.3" r="7"/><circle cx="279.3" cy="309.2" r="7"/>
+                <circle cx="120.7" cy="309.2" r="7"/><circle cx="71.6" cy="158.3" r="7"/>
+              </g>
+              <g class="labels">
+                <text x="200" y="44" text-anchor="middle">INNOVATION</text>
+                <text x="328" y="136" text-anchor="middle">LEARNING</text>
+                <text x="279" y="337" text-anchor="middle">COLLABORATION</text>
+                <text x="121" y="337" text-anchor="middle">PROBLEM SOLVING</text>
+                <text x="72" y="136" text-anchor="middle">COMMUNITY</text>
+              </g>
+              <rect class="core-halo" x="170" y="170" width="60" height="60" rx="8" transform="rotate(45 200 200)"/>
+              <rect class="core" x="182" y="182" width="36" height="36" rx="5" transform="rotate(45 200 200)" fill="url(#gCore)"/>
+              <circle class="core-dot" cx="200" cy="200" r="3.5"/>
+            </svg>
+          </figure>
+        </div>
+
+        <ul class="pillars" data-stagger="5">
+          <li class="pillar"><span class="pillar-num">01</span><h3>Innovation</h3><p>We chase new ideas and give them room to become prototypes.</p></li>
+          <li class="pillar"><span class="pillar-num">02</span><h3>Technical Learning</h3><p>Structured tracks and peer teaching that go deeper than tutorials.</p></li>
+          <li class="pillar"><span class="pillar-num">03</span><h3>Collaboration</h3><p>Cross-domain teams where designers, coders and tinkerers build together.</p></li>
+          <li class="pillar"><span class="pillar-num">04</span><h3>Creative Problem-Solving</h3><p>Constraints are the brief. We learn to reframe, test and iterate.</p></li>
+          <li class="pillar"><span class="pillar-num">05</span><h3>Community Development</h3><p>Mentorship, open sessions and outreach that grow the whole campus.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ DOMAINS ============ -->
+    <section class="section section--alt" id="domains" aria-labelledby="domains-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i>02</i> Technical Domains</span>
+          <h2 class="section-title" id="domains-title">Eight disciplines. <em class="grad-text">One network.</em></h2>
+          <p class="section-lead">Pick a path, or cross several. Every domain has its own track, mentors and projects — and they all plug into each other.</p>
+        </header>
+
+        <div class="grid grid-domains" data-stagger="4">
+          <article class="card card--domain spot">
+            <span class="card-num">01</span>
+            <span class="icon-box"><svg class="icon"><use href="#i-ai"/></svg></span>
+            <h3>Artificial Intelligence &amp; Machine Learning</h3>
+            <p>Neural networks, computer vision and language models — from the math to deployed intelligent systems.</p>
+          </article>
+          <article class="card card--domain spot">
+            <span class="card-num">02</span>
+            <span class="icon-box"><svg class="icon"><use href="#i-web"/></svg></span>
+            <h3>Web Development</h3>
+            <p>Fast, accessible, full-stack web applications built with modern frameworks and solid fundamentals.</p>
+          </article>
+          <article class="card card--domain spot">
+            <span class="card-num">03</span>
+            <span class="icon-box"><svg class="icon"><use href="#i-app"/></svg></span>
+            <h3>App Development</h3>
+            <p>Cross-platform and native mobile apps designed around real people and real devices.</p>
+          </article>
+          <article class="card card--domain spot">
+            <span class="card-num">04</span>
+            <span class="icon-box"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <h3>Cybersecurity</h3>
+            <p>Ethical hacking, CTFs and secure-by-design thinking — understand systems by learning how they break.</p>
+          </article>
+          <article class="card card--domain spot">
+            <span class="card-num">05</span>
+            <span class="icon-box"><svg class="icon"><use href="#i-data"/></svg></span>
+            <h3>Data Science</h3>
+            <p>Turning raw data into insight with analysis, visualization and statistical modeling.</p>
+          </article>
+          <article class="card card--domain spot">
+            <span class="card-num">06</span>
+            <span class="icon-box"><svg class="icon"><use href="#i-chip"/></svg></span>
+            <h3>Robotics &amp; IoT</h3>
+            <p>Sensors, microcontrollers and automation — where software meets the physical world.</p>
+          </article>
+          <article class="card card--domain spot">
+            <span class="card-num">07</span>
+            <span class="icon-box"><svg class="icon"><use href="#i-code"/></svg></span>
+            <h3>Competitive Programming</h3>
+            <p>Algorithms, data structures and speed under pressure through regular contests and practice.</p>
+          </article>
+          <article class="card card--domain spot">
+            <span class="card-num">08</span>
+            <span class="icon-box"><svg class="icon"><use href="#i-design"/></svg></span>
+            <h3>UI/UX Design</h3>
+            <p>Research-led interfaces and design systems that make complex technology feel effortless.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EVENTS ============ -->
+    <section class="section" id="events" aria-labelledby="events-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i>03</i> Events &amp; Activities</span>
+          <h2 class="section-title" id="events-title">Learn loud. <em class="grad-text">Build fast.</em></h2>
+          <p class="section-lead">From a first workshop to a 36-hour hackathon, every format is designed to put real tools in your hands.</p>
+        </header>
+
+        <div class="grid grid-events" data-stagger="3">
+          <article class="card card--event spot">
+            <div class="event-top"><span class="tag">Workshop</span><span class="num">E—01</span></div>
+            <h3>Technical Workshops</h3>
+            <p>Hands-on, project-first sessions where members learn a tool or framework by shipping something with it.</p>
+            <div class="event-meta"><span>Hands-on</span><span>2–3 hrs</span></div>
+          </article>
+          <article class="card card--event spot">
+            <div class="event-top"><span class="tag">Hackathon</span><span class="num">E—02</span></div>
+            <h3>Hackathons</h3>
+            <p>Build sprints where teams turn a problem statement into a working prototype and demo it live.</p>
+            <div class="event-meta"><span>Team event</span><span>24–36 hrs</span></div>
+          </article>
+          <article class="card card--event spot">
+            <div class="event-top"><span class="tag">Contest</span><span class="num">E—03</span></div>
+            <h3>Coding Competitions</h3>
+            <p>Timed contests of algorithms and logic that sharpen problem-solving and competitive instincts.</p>
+            <div class="event-meta"><span>Individual</span><span>Leaderboard</span></div>
+          </article>
+          <article class="card card--event spot">
+            <div class="event-top"><span class="tag">Talk</span><span class="num">E—04</span></div>
+            <h3>Seminars</h3>
+            <p>Talks and fireside chats with alumni, researchers and engineers on how technology is built in practice.</p>
+            <div class="event-meta"><span>Talk + Q&amp;A</span><span>Open to all</span></div>
+          </article>
+          <article class="card card--event spot">
+            <div class="event-top"><span class="tag">Bootcamp</span><span class="num">E—05</span></div>
+            <h3>Technical Bootcamps</h3>
+            <p>Multi-day structured tracks that take beginners from fundamentals to a deployable project.</p>
+            <div class="event-meta"><span>Cohort-based</span><span>Multi-day</span></div>
+          </article>
+          <article class="card card--event spot">
+            <div class="event-top"><span class="tag">Challenge</span><span class="num">E—06</span></div>
+            <h3>Innovation Challenges</h3>
+            <p>Open-ended challenges around real campus and community problems, judged on ideas, impact and execution.</p>
+            <div class="event-meta"><span>Open-ended</span><span>Judged</span></div>
+          </article>
+        </div>
+
+        <div class="event-note glass reveal">
+          <svg class="icon"><use href="#i-calendar"/></svg>
+          <p>Dates for upcoming events are announced on our socials first.</p>
+          <!-- Replace with your real Instagram URL -->
+          <a class="btn btn-ghost" href="https://instagram.com/" target="_blank" rel="noopener">Follow on Instagram <svg class="icon"><use href="#i-ext"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <!-- Sample projects: replace titles, text, stacks, images (assets/images/projects/) and links. -->
+    <section class="section section--alt" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i>04</i> Projects</span>
+          <h2 class="section-title" id="projects-title">Built by members. <em class="grad-text">Shipped for real.</em></h2>
+          <p class="section-lead">A look at what happens when curiosity gets a deadline and a team.</p>
+        </header>
+
+        <div class="grid grid-projects" data-stagger="2">
+          <article class="card card--project spot">
+            <div class="project-media" style="--h1:218;--h2:268">
+              <img src="assets/images/projects/project-01.jpg" alt="NeuroLens project preview" width="640" height="400" loading="lazy">
+              <span class="project-tag">AI / ML</span>
+            </div>
+            <div class="project-body">
+              <h3>NeuroLens</h3>
+              <p>Real-time object detection and scene description that helps visually impaired users navigate unfamiliar spaces.</p>
+              <ul class="stack" aria-label="Technologies used"><li>Python</li><li>PyTorch</li><li>OpenCV</li><li>FastAPI</li></ul>
+              <div class="project-links">
+                <a class="link-arrow" href="#"><svg class="icon"><use href="#i-github"/></svg> GitHub</a>
+                <a class="link-arrow" href="#"><svg class="icon"><use href="#i-ext"/></svg> Live demo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--project spot">
+            <div class="project-media" style="--h1:190;--h2:230">
+              <img src="assets/images/projects/project-02.jpg" alt="CampusConnect project preview" width="640" height="400" loading="lazy">
+              <span class="project-tag">Web + App</span>
+            </div>
+            <div class="project-body">
+              <h3>CampusConnect</h3>
+              <p>One portal for timetables, notices and club events, with a companion mobile app and push notifications.</p>
+              <ul class="stack" aria-label="Technologies used"><li>Node.js</li><li>PostgreSQL</li><li>Flutter</li><li>Firebase</li></ul>
+              <div class="project-links">
+                <a class="link-arrow" href="#"><svg class="icon"><use href="#i-github"/></svg> GitHub</a>
+                <a class="link-arrow" href="#"><svg class="icon"><use href="#i-ext"/></svg> Live demo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--project spot">
+            <div class="project-media" style="--h1:262;--h2:300">
+              <img src="assets/images/projects/project-03.jpg" alt="SentinelNet project preview" width="640" height="400" loading="lazy">
+              <span class="project-tag">Cybersecurity</span>
+            </div>
+            <div class="project-body">
+              <h3>SentinelNet</h3>
+              <p>A lightweight intrusion-detection dashboard that flags anomalous traffic on campus lab networks.</p>
+              <ul class="stack" aria-label="Technologies used"><li>Python</li><li>Scapy</li><li>Elasticsearch</li><li>Grafana</li></ul>
+              <div class="project-links">
+                <a class="link-arrow" href="#"><svg class="icon"><use href="#i-github"/></svg> GitHub</a>
+                <a class="link-arrow" href="#"><svg class="icon"><use href="#i-ext"/></svg> Live demo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--project spot">
+            <div class="project-media" style="--h1:172;--h2:205">
+              <img src="assets/images/projects/project-04.jpg" alt="AgriSense project preview" width="640" height="400" loading="lazy">
+              <span class="project-tag">Robotics &amp; IoT</span>
+            </div>
+            <div class="project-body">
+              <h3>AgriSense</h3>
+              <p>Soil-moisture and weather monitoring with automated irrigation alerts for small-scale farms.</p>
+              <ul class="stack" aria-label="Technologies used"><li>ESP32</li><li>MQTT</li><li>C++</li><li>Firebase</li></ul>
+              <div class="project-links">
+                <a class="link-arrow" href="#"><svg class="icon"><use href="#i-github"/></svg> GitHub</a>
+                <a class="link-arrow" href="#"><svg class="icon"><use href="#i-ext"/></svg> Live demo</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <!-- Sample names: replace names, roles, domains, photos (assets/images/team/) and social links. -->
+    <section class="section" id="team" aria-labelledby="team-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i>05</i> Team</span>
+          <h2 class="section-title" id="team-title">The minds behind <em class="grad-text">the signal.</em></h2>
+          <p class="section-lead">Student leads who organize, mentor and build — one domain at a time.</p>
+        </header>
+
+        <div class="grid grid-team" data-stagger="4">
+          <article class="card member spot">
+            <div class="avatar" data-initials="AM"><img src="assets/images/team/member-01.jpg" alt="Portrait of Aarav Mehta" width="320" height="320" loading="lazy"></div>
+            <h3>Aarav Mehta</h3>
+            <p class="member-role">President</p>
+            <p class="member-domain">Full-Stack Development</p>
+            <div class="member-social">
+              <a class="icon-btn sm" href="#" aria-label="Aarav Mehta on LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+              <a class="icon-btn sm" href="#" aria-label="Aarav Mehta on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+            </div>
+          </article>
+          <article class="card member spot">
+            <div class="avatar" data-initials="AI"><img src="assets/images/team/member-02.jpg" alt="Portrait of Ananya Iyer" width="320" height="320" loading="lazy"></div>
+            <h3>Ananya Iyer</h3>
+            <p class="member-role">Vice President</p>
+            <p class="member-domain">AI &amp; Machine Learning</p>
+            <div class="member-social">
+              <a class="icon-btn sm" href="#" aria-label="Ananya Iyer on LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+              <a class="icon-btn sm" href="#" aria-label="Ananya Iyer on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+            </div>
+          </article>
+          <article class="card member spot">
+            <div class="avatar" data-initials="RK"><img src="assets/images/team/member-03.jpg" alt="Portrait of Rohan Kulkarni" width="320" height="320" loading="lazy"></div>
+            <h3>Rohan Kulkarni</h3>
+            <p class="member-role">Technical Lead</p>
+            <p class="member-domain">Cybersecurity</p>
+            <div class="member-social">
+              <a class="icon-btn sm" href="#" aria-label="Rohan Kulkarni on LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+              <a class="icon-btn sm" href="#" aria-label="Rohan Kulkarni on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+            </div>
+          </article>
+          <article class="card member spot">
+            <div class="avatar" data-initials="DN"><img src="assets/images/team/member-04.jpg" alt="Portrait of Diya Nair" width="320" height="320" loading="lazy"></div>
+            <h3>Diya Nair</h3>
+            <p class="member-role">Design Lead</p>
+            <p class="member-domain">UI/UX Design</p>
+            <div class="member-social">
+              <a class="icon-btn sm" href="#" aria-label="Diya Nair on LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+              <a class="icon-btn sm" href="#" aria-label="Diya Nair on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+            </div>
+          </article>
+          <article class="card member spot">
+            <div class="avatar" data-initials="KS"><img src="assets/images/team/member-05.jpg" alt="Portrait of Kabir Singh" width="320" height="320" loading="lazy"></div>
+            <h3>Kabir Singh</h3>
+            <p class="member-role">Events Lead</p>
+            <p class="member-domain">Competitive Programming</p>
+            <div class="member-social">
+              <a class="icon-btn sm" href="#" aria-label="Kabir Singh on LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+              <a class="icon-btn sm" href="#" aria-label="Kabir Singh on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+            </div>
+          </article>
+          <article class="card member spot">
+            <div class="avatar" data-initials="MR"><img src="assets/images/team/member-06.jpg" alt="Portrait of Meera Reddy" width="320" height="320" loading="lazy"></div>
+            <h3>Meera Reddy</h3>
+            <p class="member-role">Data Lead</p>
+            <p class="member-domain">Data Science</p>
+            <div class="member-social">
+              <a class="icon-btn sm" href="#" aria-label="Meera Reddy on LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+              <a class="icon-btn sm" href="#" aria-label="Meera Reddy on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+            </div>
+          </article>
+          <article class="card member spot">
+            <div class="avatar" data-initials="IV"><img src="assets/images/team/member-07.jpg" alt="Portrait of Ishaan Verma" width="320" height="320" loading="lazy"></div>
+            <h3>Ishaan Verma</h3>
+            <p class="member-role">Robotics Lead</p>
+            <p class="member-domain">Robotics &amp; IoT</p>
+            <div class="member-social">
+              <a class="icon-btn sm" href="#" aria-label="Ishaan Verma on LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+              <a class="icon-btn sm" href="#" aria-label="Ishaan Verma on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+            </div>
+          </article>
+          <article class="card member spot">
+            <div class="avatar" data-initials="SR"><img src="assets/images/team/member-08.jpg" alt="Portrait of Saanvi Rao" width="320" height="320" loading="lazy"></div>
+            <h3>Saanvi Rao</h3>
+            <p class="member-role">Outreach Lead</p>
+            <p class="member-domain">App Development</p>
+            <div class="member-social">
+              <a class="icon-btn sm" href="#" aria-label="Saanvi Rao on LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+              <a class="icon-btn sm" href="#" aria-label="Saanvi Rao on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JOIN ============ -->
+    <section class="join" id="join" aria-labelledby="join-title">
+      <div class="container">
+        <div class="join-panel reveal">
+          <canvas class="join-canvas" id="joinCanvas" aria-hidden="true"></canvas>
+          <div class="join-content">
+            <span class="eyebrow eyebrow--center"><i>06</i> Join</span>
+            <h2 id="join-title">Be part of<br><span class="grad-text">the connection.</span></h2>
+            <p>Bring your ideas, sharpen your skills, and build something extraordinary with SYNAPSE.</p>
+            <div class="join-actions">
+              <!-- Swap href for your registration form URL if you have one. By default it opens the contact form with "Joining SYNAPSE" selected. -->
+              <a class="btn btn-primary" href="#contact" data-topic="Joining SYNAPSE">Join the Club <svg class="icon"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-ghost" href="#domains">Browse domains</a>
+            </div>
+            <ul class="perks">
+              <li>Mentorship from seniors</li>
+              <li>Real projects, real teams</li>
+              <li>Open to every branch &amp; year</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i>07</i> Contact</span>
+          <h2 class="section-title" id="contact-title">Let's connect. <em class="grad-text">Send a signal.</em></h2>
+          <p class="section-lead">Questions, collaborations, sponsorships — or just curious? We read every message.</p>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <ul class="contact-list">
+              <li>
+                <span class="icon-box"><svg class="icon"><use href="#i-mail"/></svg></span>
+                <div><span class="label">Email</span><a href="mailto:synapse@yourcollege.edu">synapse@yourcollege.edu</a></div>
+              </li>
+              <li>
+                <span class="icon-box"><svg class="icon"><use href="#i-pin"/></svg></span>
+                <div><span class="label">Find us</span><span>Your College Name, City, State</span></div>
+              </li>
+            </ul>
+            <div class="social-btns">
+              <!-- Replace # with your real profile URLs -->
+              <a class="social-btn" href="https://instagram.com/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-instagram"/></svg> Instagram</a>
+              <a class="social-btn" href="https://linkedin.com/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-linkedin"/></svg> LinkedIn</a>
+              <a class="social-btn" href="https://github.com/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> GitHub</a>
+            </div>
+          </div>
+
+          <!-- No backend needed: submitting opens the visitor's email app. Change data-mailto to your club email. -->
+          <form class="contact-form glass reveal" id="contactForm" data-mailto="synapse@yourcollege.edu">
+            <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="cf-topic">Topic</label>
+              <select id="cf-topic" name="topic">
+                <option>General question</option>
+                <option>Joining SYNAPSE</option>
+                <option>Collaboration or sponsorship</option>
+                <option>Event suggestion</option>
+              </select>
+            </div>
+            <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="5" required></textarea></div>
+            <button class="btn btn-primary" type="submit">Send message <svg class="icon"><use href="#i-arrow"/></svg></button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">SYNAPSE</p>
+          <p class="footer-tag">Think. Connect. Create.</p>
+          <p class="footer-college">Your College Name</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#domains">Domains</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="footer-social">
+          <a class="icon-btn" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="SYNAPSE on Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a>
+          <a class="icon-btn" href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="SYNAPSE on LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+          <a class="icon-btn" href="https://github.com/" target="_blank" rel="noopener" aria-label="SYNAPSE on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+          <a class="icon-btn" href="mailto:synapse@yourcollege.edu" aria-label="Email SYNAPSE"><svg class="icon"><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> SYNAPSE, Your College Name. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top glass" id="backTop" type="button" aria-label="Back to top">
+    <svg class="icon"><use href="#i-arrow-up"/></svg>
+  </button>
+</body>
+</html>
